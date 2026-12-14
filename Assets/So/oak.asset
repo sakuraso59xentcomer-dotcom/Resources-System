@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 15c30f32bb2f65a49b9123c4748d8111, type: 3}
+  m_Name: oak
+  m_EditorClassIdentifier: Assembly-CSharp::HarvestableData
+  maxHealth: 5
+  numbersDrop: 3
+  TimeRestartResources: 5
+  itemDrop: {fileID: 11400000, guid: 285d0acf74aa62649a0a0d9043003fa5, type: 2}
+  prefabObj: {fileID: 3352939391114006943, guid: 6524218f7986be44ba04f9a6a7234bb9, type: 3}

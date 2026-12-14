@@ -9,6 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 350a4091b148dd841a4661a601498def, type: 3}
-  m_Name: AnyItemRule
-  m_EditorClassIdentifier: Assembly-CSharp::AnyItemRule
+  m_Script: {fileID: 11500000, guid: e74ec95fc90ad9b4588a221273211aa9, type: 3}
+  m_Name: three
+  m_EditorClassIdentifier: Assembly-CSharp::ItemData
+  ItemName: three
+  icon: {fileID: 0}
+  itemID: 

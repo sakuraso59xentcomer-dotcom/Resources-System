@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
+
 public enum SpawnCountMode
 {
     Fixed,
@@ -9,6 +10,7 @@ public enum SpawnCountMode
 }
 public class RandomSpawnZone2D : MonoBehaviour
 {
+    public static RandomSpawnZone2D Instance;
     [Header("Zone")]
     [Tooltip("Collider that defines the spawn area. Any 2D collider works: box, circle, polygon.")]
     [FormerlySerializedAs("colliderZone")]
@@ -40,19 +42,36 @@ public class RandomSpawnZone2D : MonoBehaviour
     [Tooltip("Size of the empty area required around each new object.")]
     [SerializeField] private float freeSpaceRadius;
     [SerializeField] private float minDistance;
+
     [FormerlySerializedAs("layer")]
     [Tooltip("Layers that count as occupied. Do not include the layer of the zone itself.")]
     [SerializeField] private LayerMask blockingLayers;
+
     private const int MaxFailsInRow = 20;
     private const int MaxSpawnLimit = 10000;
     private List<Vector2> _spawnedPoints = new List<Vector2>();
+
     private void Awake()
     {
         if (zoneCollider == null)
         {
-            Debug.LogError("Не назначен коллайдер зоны на объекте " + gameObject.name);
+            Debug.LogError("Zone collider is not assigned on object " + gameObject.name);
             return;
         }
+        Instance = this;
+        Spawn();
+    }
+    private void OnDrawGizmosSelected()
+    {
+        if (zoneCollider == null) return;
+        Bounds bounds = zoneCollider.bounds;
+        Vector3 center = bounds.center;
+        Gizmos.color = new Color(1f, 0.6f, 0f, 0.9f);
+        Gizmos.DrawWireSphere(center, freeSpaceRadius);
+        foreach (Vector2 p in _spawnedPoints) Gizmos.DrawWireSphere(p, freeSpaceRadius);
+    }
+    public void Spawn()
+    {
         if (spawnCountMode == SpawnCountMode.FillZone) SpawnUntilFull();
         else SpawnTargetCount();
     }
@@ -72,6 +91,7 @@ public class RandomSpawnZone2D : MonoBehaviour
             else fails++;
         }
     }
+
     private void SpawnTargetCount()
     {
         int targetCount = GetTargetCount();
@@ -89,10 +109,11 @@ public class RandomSpawnZone2D : MonoBehaviour
 
         if (spawned < targetCount)
         {
-            Debug.LogWarning("Зона " + gameObject.name + ": размещено " + spawned + " из " + targetCount
-                + ". Не хватило места: уменьши расстояние между объектами, увеличь зону или уменьши количество.");
+            Debug.LogWarning("Zone " + gameObject.name + ": spawned " + spawned + " of " + targetCount
+                + ". Not enough space: decrease the distance between objects, increase the zone size, or reduce the target count.");
         }
     }
+
     private bool TryGetRandomPoint(out Vector2 point)
     {
         Vector2 min = zoneCollider.bounds.min;
@@ -111,6 +132,7 @@ public class RandomSpawnZone2D : MonoBehaviour
         point = Vector2.zero;
         return false;
     }
+
     private bool CanDistance(Vector2 point)
     {
         for (int i = 0; i < _spawnedPoints.Count; i++) if (Vector2.Distance(_spawnedPoints[i], point) < minDistance) return false;
