@@ -50,6 +50,7 @@ public class RandomSpawnZone2D : MonoBehaviour
     private const int MaxFailsInRow = 20;
     private const int MaxSpawnLimit = 10000;
     private List<Vector2> _spawnedPoints = new List<Vector2>();
+    private List<GameObject> _spawnedObject = new List<GameObject>();
 
     private void Awake()
     {
@@ -70,6 +71,19 @@ public class RandomSpawnZone2D : MonoBehaviour
         Gizmos.DrawWireSphere(center, freeSpaceRadius);
         foreach (Vector2 p in _spawnedPoints) Gizmos.DrawWireSphere(p, freeSpaceRadius);
     }
+    public void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.R))
+        {
+            if (_spawnedObject.Count > 0)
+            {
+                for (int i = 0; i < _spawnedObject.Count; i++) Destroy(_spawnedObject[i]);
+                _spawnedObject.Clear();
+                _spawnedPoints.Clear();
+            }
+            Spawn();
+        }
+    }
     public void Spawn()
     {
         if (spawnCountMode == SpawnCountMode.FillZone) SpawnUntilFull();
@@ -83,10 +97,11 @@ public class RandomSpawnZone2D : MonoBehaviour
         {
             if (TryGetRandomPoint(out Vector2 point))
             {
-                Instantiate(prefabToSpawn, point, prefabToSpawn.transform.rotation);
+                GameObject obj = Instantiate(prefabToSpawn, point, prefabToSpawn.transform.rotation);
                 fails = 0;
                 spawned++;
                 _spawnedPoints.Add(point);
+                _spawnedObject.Add(obj);
             }
             else fails++;
         }
@@ -100,9 +115,10 @@ public class RandomSpawnZone2D : MonoBehaviour
         {
             if (TryGetRandomPoint(out Vector2 point))
             {
-                Instantiate(prefabToSpawn, point, prefabToSpawn.transform.rotation);
+                GameObject obj = Instantiate(prefabToSpawn, point, prefabToSpawn.transform.rotation);
                 spawned++;
                 _spawnedPoints.Add(point);
+                _spawnedObject.Add(obj);
             }
             else break;
         }

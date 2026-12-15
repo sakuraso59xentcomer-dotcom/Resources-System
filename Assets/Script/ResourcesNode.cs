@@ -11,7 +11,7 @@ public class ResourcesNode : MonoBehaviour
         _currentHealth -= damage;
         // Or your method of adding a resource:
         // inventory.AddItem(itemData, amount);
-        Debug.Log("add: " + _harvestableData.itemDrop.name + "count: " + countDrop);
+        Debug.Log("add: " + _harvestableData.itemDrop.name + " count: " + countDrop);
         if (_currentHealth <= 0)
         {
             _currentHealth = 0;

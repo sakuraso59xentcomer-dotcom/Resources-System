@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 15c30f32bb2f65a49b9123c4748d8111, type: 3}
-  m_Name: oak
+  m_Name: StoneResources
   m_EditorClassIdentifier: Assembly-CSharp::HarvestableData
   maxHealth: 5
   numbersDrop: 3

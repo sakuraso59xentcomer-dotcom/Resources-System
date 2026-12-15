@@ -4,6 +4,4 @@ using System;
 public class ItemData : ScriptableObject
 {
     [Header("General Settings")] public string ItemName;
-    public Sprite icon;
-    public string itemID;
 }
