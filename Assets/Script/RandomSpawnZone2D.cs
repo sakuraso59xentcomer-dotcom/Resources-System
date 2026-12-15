@@ -10,7 +10,6 @@ public enum SpawnCountMode
 }
 public class RandomSpawnZone2D : MonoBehaviour
 {
-    public static RandomSpawnZone2D Instance;
     [Header("Zone")]
     [Tooltip("Collider that defines the spawn area. Any 2D collider works: box, circle, polygon.")]
     [FormerlySerializedAs("colliderZone")]
@@ -41,7 +40,7 @@ public class RandomSpawnZone2D : MonoBehaviour
     [FormerlySerializedAs("sizeCheck")]
     [Tooltip("Size of the empty area required around each new object.")]
     [SerializeField] private float freeSpaceRadius;
-    [SerializeField] private float minDistance;
+    [SerializeField, Min(0f)] private float minDistance;
 
     [FormerlySerializedAs("layer")]
     [Tooltip("Layers that count as occupied. Do not include the layer of the zone itself.")]
@@ -59,7 +58,6 @@ public class RandomSpawnZone2D : MonoBehaviour
             Debug.LogError("Zone collider is not assigned on object " + gameObject.name);
             return;
         }
-        Instance = this;
         Spawn();
     }
     private void OnDrawGizmosSelected()
